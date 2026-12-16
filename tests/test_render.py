@@ -70,6 +70,15 @@ def test_excel_no_number_stored_as_text_warning(rendered):
     assert '<ignoredError sqref="A1:G77" numberStoredAsText="1"/>' in xml
 
 
+def test_excel_rows_one_line_high(ws):
+    """Long text is cut off at the cell edge: one-line rows, wrapped so nothing spills over."""
+    items = [c.row for c in ws["B"][2:] if c.value]
+    assert len(items) == 69
+    for r in items:
+        assert ws.row_dimensions[r].height == render.LINE_HEIGHT, f"row {r}"
+        assert all(ws.cell(r, c).alignment.wrap_text for c in range(1, 8)), f"row {r}"
+
+
 def test_excel_dropdown(ws):
     [dv] = ws.data_validations.dataValidation
     assert dv.type == "list"

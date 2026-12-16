@@ -35,6 +35,12 @@ EXCEL_WIDTHS = [12.5, 31.2, 60.0, 15.3, 49.2, 14.5, 31.5]
 # and 0.75 inches) plus cell margins, so no label breaks inside a word.
 WORD_WIDTHS = [0.076, 0.106, 0.304, 0.095, 0.230, 0.093, 0.096]
 WORD_TABLE_WIDTH = 9.9  # inches, as published; fits inside 0.5 inch margins
+# Excel row heights in points. Every item row is one line high, so long text is cut off
+# at the cell edge (wrapped, so it never spills into the next cell); select the
+# rows and autofit their height to read it all. 12.75 is Excel's height for one
+# line of Arial 10; at the published 15.75 the top of the second line shows.
+LINE_HEIGHT = 12.75
+SECTION_HEIGHT = 18.0
 
 
 def column_labels(doc):
@@ -75,7 +81,7 @@ def write_excel(doc, path):
 
     ws.append(["Version:", doc["version"]])
     ws.append(labels)
-    for cell in ws[2]:
+    for cell in ws[2]:  # left to Excel's height, so the labels show in full
         cell.font = Font(name=FONT, size=10, bold=True)
         cell.border = box
         cell.alignment = wrap
@@ -83,9 +89,11 @@ def write_excel(doc, path):
         if kind == "section":
             ws.append([rest[0]])
             ws.cell(ws.max_row, 1).font = Font(name=FONT, size=14, bold=True)
+            ws.row_dimensions[ws.max_row].height = SECTION_HEIGHT
             continue
         item, cells = rest
         ws.append(cells + [""] * (n_columns - len(cells)))
+        ws.row_dimensions[ws.max_row].height = LINE_HEIGHT
         for cell in ws[ws.max_row]:
             cell.border = box
             cell.alignment = wrap
