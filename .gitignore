@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Published and generated workbooks are not tracked; storms.yaml is the source.
+*.xlsx
+*.docx
+~$*
