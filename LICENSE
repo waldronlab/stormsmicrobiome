@@ -1,8 +1,8 @@
 This repository holds two kinds of material under two licences.
 
-Checklist content: storms.yaml and everything under tests/fixtures/ are the
-STORMS checklist, licensed under the Creative Commons Attribution 4.0
-International licence (CC-BY-4.0), as published on Zenodo
+Checklist content: storms.yaml and everything under tests/fixtures/ and
+versions/ are the STORMS checklist, licensed under the Creative Commons
+Attribution 4.0 International licence (CC-BY-4.0), as published on Zenodo
 (doi:10.5281/zenodo.5714305). The full text is in LICENSE-CC-BY-4.0.
 Attribute to: Mirzayi C, Waldron L, Marques F. Reporting guidelines for human
 microbiome research: the STORMS checklist and analytical sample size flowchart

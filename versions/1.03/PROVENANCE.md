@@ -30,4 +30,4 @@ MD5 checksums match those reported by Zenodo.
 
 ## License note
 
-These files are licensed **CC BY 4.0** by their creators, not CC0. The repository's top-level `LICENSE` (CC0 1.0) does not apply to them. Reuse requires attribution to the citation above.
+These files are licensed **CC BY 4.0** by their creators, like the rest of the checklist content in this repository (see the top-level `LICENSE`). Reuse requires attribution to the citation above.
