@@ -1,5 +1,4 @@
 import csv
-import os
 import re
 from pathlib import Path
 
@@ -9,6 +8,7 @@ import checklist
 
 ROOT = Path(__file__).parent.parent
 FIXTURE = ROOT / "tests" / "fixtures" / "storms-1.03-checklist.csv"
+WORKBOOK = ROOT / "versions" / "1.03" / "STORMS_Excel_1.03.xlsx"
 N_DEFINITION = len(checklist.FIELDS)
 
 
@@ -99,15 +99,11 @@ def test_response_columns_empty(sheet):
     assert all(row[5:] == ["", ""] for row in sheet[2:])
 
 
-@pytest.mark.skipif(
-    not os.environ.get("STORMS_XLSX"),
-    reason="set STORMS_XLSX to the path of STORMS_Excel_1.03.xlsx",
-)
 def test_against_workbook(doc, sheet):
     """Check the fixture and the indented flags against the published workbook."""
     import convert
 
-    rows = convert.read_sheet(os.environ["STORMS_XLSX"])
+    rows = convert.read_sheet(WORKBOOK)
     assert [[c.strip() for c in r] for r in rows] == sheet
     indented = [r[1] != r[1].lstrip() for r in rows[2:] if any(c.strip() for c in r[1:])]
     assert indented == [item["indented"] for item in checklist.items(doc)]
