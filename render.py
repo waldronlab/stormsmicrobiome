@@ -10,6 +10,8 @@ Text only; the published files' bold and hyperlinks inside guidance are not kept
 """
 
 import argparse
+import re
+import zipfile
 from pathlib import Path
 
 import docx
@@ -116,6 +118,27 @@ def write_excel(doc, path):
     ws.print_options.gridLines = True
     ws.print_options.horizontalCentered = True
     wb.save(path)
+    _ignore_numbers_stored_as_text(path, ws.dimensions)
+
+
+def _ignore_numbers_stored_as_text(path, cells):
+    """Stop Excel flagging item numbers such as 4.10 as "Number Stored as Text".
+
+    openpyxl cannot write <ignoredErrors>, so add it to the saved sheet. It goes
+    after the page setup elements, which openpyxl writes last for this sheet.
+    """
+    sheet = "xl/worksheets/sheet1.xml"
+    with zipfile.ZipFile(path) as z:
+        parts = {info: z.read(info) for info in z.infolist()}
+    [info] = [i for i in parts if i.filename == sheet]
+    xml = parts[info].decode("utf-8")
+    if re.search(r"<(drawing|legacyDrawing|tableParts|extLst)\b", xml):
+        raise ValueError(f"{sheet}: unexpected element after page setup")
+    element = f'<ignoredErrors><ignoredError sqref="{cells}" numberStoredAsText="1"/></ignoredErrors>'
+    parts[info] = xml.replace("</worksheet>", element + "</worksheet>").encode("utf-8")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in parts.items():
+            z.writestr(info, data)
 
 
 def _repeat_as_header(row):

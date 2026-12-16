@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import subprocess
+import zipfile
 from pathlib import Path
 
 import docx
@@ -60,6 +61,13 @@ def test_excel_numbers_are_text(ws):
     assert all(ws.cell(c.row, 1).data_type == "s" for c in ws["A"][2:] if c.value)
     assert "4.10" in numbers and "4.1" in numbers and "1.0" in numbers
     assert ws["B1"].value == "1.03"
+
+
+def test_excel_no_number_stored_as_text_warning(rendered):
+    """Excel is told the text in A1:G77 is meant to be text, so it shows no green triangles."""
+    with zipfile.ZipFile(rendered[0]) as z:
+        xml = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
+    assert '<ignoredError sqref="A1:G77" numberStoredAsText="1"/>' in xml
 
 
 def test_excel_dropdown(ws):
