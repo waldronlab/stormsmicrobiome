@@ -30,7 +30,8 @@ def display_text(cell):
     """Return a cell's value as Excel displays it, untrimmed.
 
     Column A stores item numbers as numbers formatted "0.0" or "0.00", so
-    4.10 is stored as 4.1. Only the displayed text tells them apart.
+    4.10 is stored as 4.1. Only the displayed text tells them apart. A number
+    in a "General" cell is shown as stored (the STREAMS workbook has these).
     """
     value = cell.value
     if value is None:
@@ -38,6 +39,11 @@ def display_text(cell):
     if isinstance(value, str):
         return value
     fmt = cell.number_format
+    if fmt == "General":
+        text = repr(value)
+        if not re.fullmatch(r"\d+(\.\d{1,2})?", text):
+            raise ValueError(f"{cell.coordinate}: unexpected number {text}")
+        return text
     match = re.fullmatch(r"0(?:\.(0+))?", fmt)
     if not match:
         raise ValueError(f"{cell.coordinate}: unexpected number format {fmt!r}")
@@ -45,15 +51,15 @@ def display_text(cell):
     return f"{value:.{decimals}f}"
 
 
-def read_sheet(path):
-    """Return rows 1..LAST_ROW of the Checklist sheet as untrimmed display text."""
-    ws = openpyxl.load_workbook(path)[SHEET]
-    for row in ws.iter_rows(min_row=LAST_ROW + 1):
+def read_sheet(path, sheet=SHEET, last_row=LAST_ROW):
+    """Return rows 1..last_row of a checklist sheet as untrimmed display text."""
+    ws = openpyxl.load_workbook(path)[sheet]
+    for row in ws.iter_rows(min_row=last_row + 1):
         for cell in row:
             if cell.value is not None:
-                raise ValueError(f"unexpected content below row {LAST_ROW}: {cell.coordinate}")
+                raise ValueError(f"unexpected content below row {last_row}: {cell.coordinate}")
     rows = []
-    for row in ws.iter_rows(min_row=1, max_row=LAST_ROW):
+    for row in ws.iter_rows(min_row=1, max_row=last_row):
         if any(c.value is not None for c in row[N_COLUMNS:]):
             raise ValueError(f"unexpected content right of column G in row {row[0].row}")
         rows.append([display_text(c) for c in row[:N_COLUMNS]])
