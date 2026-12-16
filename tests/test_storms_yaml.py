@@ -36,18 +36,22 @@ def test_counts(doc):
     assert len(checklist.items(doc)) == 69
 
 
-def test_ids_unique_and_slugs(doc):
+def test_ids_unique_and_well_formed(doc):
     ids = [item["id"] for item in checklist.items(doc)]
     assert len(ids) == len(set(ids))
     for i in ids:
-        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", i), i
+        assert re.fullmatch(r"storms:\d{4}", i), i
 
 
-def test_duplicate_titles_have_distinct_ids(doc):
+def test_ids_as_assigned_in_1_03(doc):
+    """Ids never change: 1.03 assigned storms:0001 to storms:0069 in document order."""
     by_number = {item["number"]: item["id"] for item in checklist.items(doc)}
-    assert by_number["1.2"] == "abstract-sequencing-methods"
-    assert by_number["4.12"] == "sequencing-methods"
-    assert by_number["1.1"] != by_number["3.0"]
+    assert by_number["1.0"] == "storms:0001"
+    assert by_number["1.2"] == "storms:0003"
+    assert by_number["4.1"] == "storms:0018"
+    assert by_number["4.10"] == "storms:0027"
+    assert by_number["4.12"] == "storms:0029"
+    assert by_number["17.0"] == "storms:0069"
 
 
 def test_numbers_are_unique_strings(doc):

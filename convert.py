@@ -60,20 +60,13 @@ def read_sheet(path):
     return rows
 
 
-def slug(text):
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+def item_id(serial):
+    """Permanent id: namespace plus a serial number that carries no meaning.
 
-
-def item_id(section, title):
-    """Permanent id: slug of the title; abstract items get an "abstract-" prefix.
-
-    The prefix separates 1.1 Study Design and 1.2 Sequencing methods from
-    3.0 and 4.12, which carry the same titles.
+    1.03 items get storms:0001 to storms:0069 in document order. Items added
+    later take the next free number wherever they sit, so ids are not positions.
     """
-    s = slug(title)
-    if section == "Abstract" and "abstract" not in s:
-        s = "abstract-" + s
-    return s
+    return f"storms:{serial:04d}"
 
 
 def to_document(rows):
@@ -95,16 +88,18 @@ def to_document(rows):
         "columns": dict(zip(FIELDS + ["response", "comments"], header)),
         "sections": [],
     }
+    serial = 0
     for raw in rows[2:]:
         cells = [c.strip() for c in raw]
         if not any(cells[1:]):
             doc["sections"].append({"title": cells[0], "items": []})
             continue
         section = doc["sections"][-1]
+        serial += 1
         assert not cells[5] and not cells[6], f"response columns not empty: {cells}"
         number, title, recommendation, source, guidance = cells[:5]
         item = {
-            "id": item_id(section["title"], title),
+            "id": item_id(serial),
             "number": number,
             "title": title,
             "indented": raw[1] != raw[1].lstrip(),
@@ -144,6 +139,8 @@ def main(xlsx):
     YAML_PATH.write_text(
         "# STORMS checklist 1.03, converted from STORMS_Excel_1.03.xlsx (Zenodo 5714305).\n"
         "# Text only: bold and hyperlink formatting in the workbook is not kept.\n"
+        "# id: permanent, never changed or reused; new items take the next free number.\n"
+        "# number: the citation label, which may change between versions.\n"
         "# indented: the Item cell starts with spaces (4, or 5 for 13.1 and 13.2).\n"
         + dump(to_document(rows)),
         encoding="utf-8",
