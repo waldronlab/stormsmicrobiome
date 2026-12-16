@@ -30,8 +30,10 @@ FONT = "Arial"
 
 # Column widths of the published STORMS 1.03 files, columns A:G.
 EXCEL_WIDTHS = [12.5, 31.2, 60.0, 15.3, 49.2, 14.5, 31.5]
-# Fractions of the table width; as published, except Number is wide enough not to wrap.
-WORD_WIDTHS = [0.065, 0.106, 0.325, 0.095, 0.239, 0.078, 0.092]
+# Fractions of the table width. As published, except that Number, Yes/No/NA and
+# Comments are wide enough for the longest word of their bold labels (0.53, 0.70
+# and 0.75 inches) plus cell margins, so no label breaks inside a word.
+WORD_WIDTHS = [0.076, 0.106, 0.304, 0.095, 0.230, 0.093, 0.096]
 WORD_TABLE_WIDTH = 9.9  # inches, as published; fits inside 0.5 inch margins
 
 
