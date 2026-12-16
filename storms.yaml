@@ -1,0 +1,585 @@
+# STORMS checklist 1.03, converted from STORMS_Excel_1.03.xlsx (Zenodo 5714305).
+# Text only: bold and hyperlink formatting in the workbook is not kept.
+# id: permanent, never changed or reused; new items take the next free number.
+# number: the citation label, which may change between versions.
+# indented: the Item cell starts with spaces (4, or 5 for 13.1 and 13.2).
+standard: STORMS
+title: Strengthening The Organization and Reporting of Microbiome Studies
+version: '1.03'
+doi: 10.5281/zenodo.5714305
+citation: 'Mirzayi C, Waldron L, Marques F. Reporting guidelines for human microbiome research: the STORMS checklist and analytical sample size flowchart (1.03). Zenodo (2021). doi:10.5281/zenodo.5714305'
+paper: 10.1038/s41591-021-01552-x
+license: CC-BY-4.0
+columns:
+  number: Number
+  title: Item
+  recommendation: Recommendation
+  source: Item Source
+  guidance: Additional Guidance
+  response: Yes/No/NA
+  comments: Comments or location in manuscript
+sections:
+- title: Abstract
+  items:
+  - id: storms:0001
+    number: '1.0'
+    title: Structured or Unstructured Abstract
+    indented: false
+    recommendation: Abstract should include information on background, methods, results, and conclusions in structured or unstructured format.
+    source: STORMS
+  - id: storms:0002
+    number: '1.1'
+    title: Study Design
+    indented: false
+    recommendation: State study design in abstract.
+    source: STORMS
+    guidance: See 3.0 for additional information on study design.
+  - id: storms:0003
+    number: '1.2'
+    title: Sequencing methods
+    indented: false
+    recommendation: State the strategy used for metagenomic classification.
+    source: STORMS
+    guidance: For example, targeted 16S by qPCR or sequencing, shotgun metagenomics, metatranscriptomics, etc.
+  - id: storms:0004
+    number: '1.3'
+    title: Specimens
+    indented: false
+    recommendation: Describe body site(s) studied.
+    source: STORMS
+- title: Introduction
+  items:
+  - id: storms:0005
+    number: '2.0'
+    title: Background and Rationale
+    indented: false
+    recommendation: Summarize the underlying background, scientific evidence, or theory driving the current hypothesis as well as the study objectives.
+    source: STORMS
+  - id: storms:0006
+    number: '2.1'
+    title: Hypotheses
+    indented: false
+    recommendation: State the pre-specified hypothesis. If the study is exploratory, state any pre-specified study objectives.
+    source: STORMS
+- title: Methods
+  items:
+  - id: storms:0007
+    number: '3.0'
+    title: Study Design
+    indented: false
+    recommendation: Describe the study design.
+    source: STORMS
+    guidance: |-
+      Observational (Case-Control, Cohort, Cross-sectional survey, etc.) or Experimental (Randomized controlled trial, Non-randomized controlled trial, etc.). For a brief description of common study designs see: DOI: 10.11613/BM.2014.022
+
+      If applicable, describe any blinding (e.g. single or double-blinding) used in the course of the study.
+  - id: storms:0008
+    number: '3.1'
+    title: Participants
+    indented: false
+    recommendation: State what the population of interest is, and the method by which participants are sampled from that population. Include relevant information on physiological state of the subjects or stage in the life history of disease under study when participants were sampled.
+    source: STORMS
+    guidance: |-
+      Examples of the population of interest could be: adults with no chronic health conditions, adults with type II diabetes, newborns, etc. This is the total population to whom the study is hoped to be generalizable to. The sampling method describes how potential participants were selected from that population.
+
+      If the participants are from a substudy of a larger study, provide a brief description of that study and cite that study.
+
+      Clearly state how cases and controls are defined.
+
+      An example of relevant physiological state might be pre/post menopausal for a vaginal microbiome study; examples of stage in the life history of disease could be whether specimens were collected during active or dormant disease, or before or after treatment.
+  - id: storms:0009
+    number: '3.2'
+    title: Geographic location
+    indented: true
+    recommendation: State the geographic region(s) where participants were sampled from.
+    source: 'MIxS: geographic location (country and/or sea,region)'
+    guidance: Geographic coordinates can be reported to prevent potential ambiguities if necessary.
+  - id: storms:0010
+    number: '3.3'
+    title: Relevant Dates
+    indented: true
+    recommendation: State the start and end dates for recruitment, follow-up, and data collection.
+    source: STORMS
+    guidance: Recruitment is the period in which participants are recruited for the study. In longitudinal studies, follow-up is the date range in which participants are asked to complete a specific assessment. Finally, data collection is the total period in which data is being collected from participants including during initial recruitment through all follow-ups.
+  - id: storms:0011
+    number: '3.4'
+    title: Eligibility criteria
+    indented: true
+    recommendation: List any criteria for inclusion and exclusion of recruited participants.
+    source: Modified STROBE
+    guidance: |-
+      Among potential recruited participants, how were some chosen and others not? This could include criteria such as sex, diet, age, health status, or BMI.
+
+      If there is a primary and validation sample, describe inclusion/exclusion criteria for each.
+  - id: storms:0012
+    number: '3.5'
+    title: Antibiotics Usage
+    indented: true
+    recommendation: List what is known about antibiotics usage before or during sample collection.
+    source: STORMS
+    guidance: |-
+      If participants were excluded due to current or recent antibiotics usage, state this here.
+
+      Other factors (e.g. proton pump inhibitors, probiotics, etc.) that may influence the microbiome should also be described as well.
+  - id: storms:0013
+    number: '3.6'
+    title: Analytic sample size
+    indented: true
+    recommendation: Explain how the final analytic sample size was calculated, including the number of cases and controls if relevant, and reasons for dropout at each stage of the study. This should include the number of individuals in whom microbiome sequencing was attempted and the number in whom microbiome sequencing was successful.
+    source: STORMS
+    guidance: |-
+      Consider use of a flow diagram (see template at https://stormsmicrobiome.org/figures). Also state sample size in abstract.
+
+      If power analysis was used to calculate sample size, describe those calculations.
+  - id: storms:0014
+    number: '3.7'
+    title: Longitudinal Studies
+    indented: true
+    recommendation: For longitudinal studies, state how many follow-ups were conducted, describe sample size at follow-up by group or condition, and discuss any loss to follow-up.
+    source: STORMS
+    guidance: If there is loss to follow-up, discuss the likelihood that drop-out is associated with exposures, treatments, or outcomes of interest.
+  - id: storms:0015
+    number: '3.8'
+    title: Matching
+    indented: true
+    recommendation: For matched studies, give matching criteria.
+    source: Modified STROBE
+    guidance: |-
+      "Matched" refers to matching between comparable study participants as cases and controls or exposed / unexposed.
+
+      Indicate whether participants were individual or frequency matched and in what ratio were they matched (e.g. 1 case to 1 control).
+  - id: storms:0016
+    number: '3.9'
+    title: Ethics
+    indented: true
+    recommendation: State the name of the institutional review board that approved the study and protocols, protocol number and date of approval, and procedures for obtaining informed consent from participants.
+    source: STORMS
+  - id: storms:0017
+    number: '4.0'
+    title: Laboratory methods
+    indented: false
+    recommendation: State the laboratory/center where laboratory work was done.
+    source: STORMS
+    guidance: Provide a reference to complete lab protocols if previously published elsewhere such as on protocols.io. Note any modifications of lab protocols and the reason for protocol modifications.
+  - id: storms:0018
+    number: '4.1'
+    title: Specimen collection
+    indented: true
+    recommendation: State the body site(s) sampled from and how specimens were collected.
+    source: 'MIxS: sample collection device or method; host body site'
+    guidance: Use terms from the Uber-anatomy Ontology (https://www.ebi.ac.uk/ols/ontologies/uberon) to describe body sites in a standardized format.
+  - id: storms:0019
+    number: '4.2'
+    title: Shipping
+    indented: true
+    recommendation: Describe how samples were stored and shipped to the laboratory.
+    source: STORMS
+    guidance: Include length of time from collection to receipt by the lab and if temperature control was used during shipping.
+  - id: storms:0020
+    number: '4.3'
+    title: Storage
+    indented: true
+    recommendation: Describe how the laboratory stored samples, including time between collection and storage and any preservation buffers or refrigeration used.
+    source: STORMS
+    guidance: |-
+      State where each procedure or lot of samples was done if not all in the same place.
+
+      Include reagent/lot/catalogue #s for storage buffers.
+  - id: storms:0021
+    number: '4.4'
+    title: DNA extraction
+    indented: true
+    recommendation: Provide DNA extraction method, including kit and version if relevant.
+    source: 'MIxS: nucleic acid extraction'
+    guidance: If any DNA quantification methods were used prior to DNA amplification or at the pooling step of library preparation, state so here.
+  - id: storms:0022
+    number: '4.5'
+    title: Human DNA sequence depletion or microbial DNA enrichment
+    indented: true
+    recommendation: Describe whether human DNA sequence depletion or enrichment of microbial or viral DNA was performed.
+    source: STORMS
+  - id: storms:0023
+    number: '4.6'
+    title: Primer selection
+    indented: true
+    recommendation: Provide primer selection and DNA amplification methods as well as variable region sequenced (if applicable).
+    source: 'MIxS: pcr primers'
+  - id: storms:0024
+    number: '4.7'
+    title: Positive Controls
+    indented: true
+    recommendation: Describe any positive controls (mock communities) if used.
+    source: STORMS
+    guidance: If used, should be deposited under guidance provided in the 8.X items.
+  - id: storms:0025
+    number: '4.8'
+    title: Negative Controls
+    indented: true
+    recommendation: Describe any negative controls if used.
+    source: STORMS
+    guidance: If used, should be deposited under guidance provided in the 8.X items.
+  - id: storms:0026
+    number: '4.9'
+    title: Contaminant mitigation and identification
+    indented: true
+    recommendation: Provide any laboratory or computational methods used to control for or identify microbiome contamination from the environment, reagents, or laboratory.
+    source: STORMS
+    guidance: Includes filtering of reagents and other steps to minimize contamination. It is relevant to state whether the specimens of interest have low microbial load, which makes contamination especially relevant.
+  - id: storms:0027
+    number: '4.10'
+    title: Replication
+    indented: true
+    recommendation: Describe any biological or technical replicates included in the sequencing, including which steps were replicated between them.
+    source: STORMS
+    guidance: Replication may be biological (redundant biological specimens) or technical (aliquots taken at different stages of analysis) and used in extraction, sequencing, preprocessing, and/or data analysis.
+  - id: storms:0028
+    number: '4.11'
+    title: Sequencing strategy
+    indented: true
+    recommendation: Major divisions of strategy, such as shotgun or amplicon sequencing.
+    source: 'MIxS: sequencing method'
+    guidance: For amplicon sequencing (for example, 16S variable region), state the region selected. State the model of sequencer used.
+  - id: storms:0029
+    number: '4.12'
+    title: Sequencing methods
+    indented: true
+    recommendation: State whether experimental quantification was used (QMP/cell count based, spike-in based) or whether relative abundance methods were applied.
+    source: STORMS
+    guidance: These include read length, sequencing depth per sample (average and minimum), whether reads are paired, and other parameters.
+  - id: storms:0030
+    number: '4.13'
+    title: Batch effects
+    indented: true
+    recommendation: Detail any blocking or randomization used in study design to avoid confounding of batches with exposures or outcomes. Discuss any likely sources of batch effects, if known.
+    source: STORMS
+    guidance: Sources of batch effects include sample collection, storage, library preparation, and sequencing and are commonly unavoidable in all but the smallest of studies.
+  - id: storms:0031
+    number: '4.14'
+    title: Metatranscriptomics
+    indented: true
+    recommendation: Detail whether any mRNA enrichment was performed and whether/how retrotranscription was performed prior to sequencing. Provide size range of isolated transcripts. Describe whether the sequencing library was stranded or not. Provide details on sequencing methods and platforms.
+    source: STORMS
+    guidance: Provide details on any internal standards which may have been used as well as parameters and versions of any software or databases used.
+  - id: storms:0032
+    number: '4.15'
+    title: Metaproteomics
+    indented: true
+    recommendation: Detail which protease was used for digestion. Provide details on proteomic methods and platforms (e.g. LC-MS/MS, instrument type, column type, mass range, resolution, scan speed, maximum injection time, isolation window, normalised collision energy, and resolution).
+    source: STORMS
+    guidance: Provide details on any internal standards which may have been used as well as parameters and versions of any software or databases used.
+  - id: storms:0033
+    number: '4.16'
+    title: Metabolomics
+    indented: true
+    recommendation: Specify the analytic method used (such as nuclear magnetic resonance spectroscopy or mass spectrometry). For mass spectrometry, detail which fractions were obtained (polar and/or non polar) and how these were analyzed. Provide details on metabolomics methods and platforms (e.g. derivatization, instrument type, injection type, column type and instrument settings).
+    source: STORMS
+    guidance: Provide details on any internal standards which may have been used as well as parameters and versions of any software or databases used.
+  - id: storms:0034
+    number: '5.0'
+    title: |-
+      Data sources/
+      measurement
+    indented: false
+    recommendation: For each non-microbiome variable, including the health condition, intervention, or other variable of interest, state how it was defined, how it was measured or collected, and any transformations applied to the variable prior to analysis.
+    source: 'MIxS: host disease status'
+    guidance: |-
+      State any sources of potential bias in measurements, for example multiple interviewers or measurement instruments, and whether these potential biases were assessed or accounted for in study design.
+
+      Use terms from a standardized ontology such as the Experimental Factor Ontology (https://www.ebi.ac.uk/efo/) to describe variables of interest in a standardized format.
+  - id: storms:0035
+    number: '6.0'
+    title: Research design for causal inference
+    indented: false
+    recommendation: Discuss any potential for confounding by variables that may influence both the outcome and exposure of interest. State any variables controlled for and the rationale for controlling for them.
+    source: STORMS
+    guidance: |-
+      For causal inference, this item refers to describing the assumptions that would be required to draw causal inferences from observational data. See Vujkovic-Cvijin, I., Sklar, J., Jiang, L. et al. Host variables confound gut microbiota studies of human disease. Nature 587, 448–454 (2020). https://doi.org/10.1038/s41586-020-2881-9 for more details on confounding in observational microbiome studies.
+
+      For example, hypothesized confounders may be controlled for by multivariable adjustment. Consider using a directed acyclic graph (DAG) to describe your causal model and justify any variables controlled for. DAGs can be made using www.dagitty.net.
+  - id: storms:0036
+    number: '6.1'
+    title: Selection bias
+    indented: true
+    recommendation: Discuss potential for selection or survival bias.
+    source: STORMS
+    guidance: Selection bias can occur when some members of the target study population are more likely to be included in the study/final analytic sample than others. Some examples include survival bias (where part of the target study population is more likely to die before they can be studied), convenience sampling (where members of the target study population are not selected at random), and loss to follow-up (when probability of dropping out is related to one of the things being studied).
+  - id: storms:0037
+    number: '7.0'
+    title: Bioinformatic and Statistical Methods
+    indented: false
+    recommendation: Describe any transformations to quantitative variables used in analyses (e.g. use of percentages instead of counts, normalization, rarefaction, categorization).
+    source: STORMS
+    guidance: |-
+      If a variable is analyzed using different transformations, state rationale for the transformation and for each analyses which version of the variable is used.
+
+      In case of any complex or multistep transformations, give enumerated instructions for reproducing those transformations.
+  - id: storms:0038
+    number: '7.1'
+    title: Quality Control
+    indented: true
+    recommendation: Describe any methods to identify or filter low quality reads or samples.
+    source: 'MIxS: sequence quality check'
+    guidance: If samples were excluded based on quality or read depth, list the criteria used, the number of samples excluded, and the final sample size after quality control.
+  - id: storms:0039
+    number: '7.2'
+    title: Sequence analysis
+    indented: true
+    recommendation: Describe any taxonomic, functional profiling, or other sequence analysis performed.
+    source: 'MIxS: feature prediction; similarity search method'
+  - id: storms:0040
+    number: '7.3'
+    title: Statistical methods
+    indented: true
+    recommendation: Describe all statistical methods.
+    source: Modified STROBE
+    guidance: |-
+      Describe any statistical tests used, exploratory data analysis performed, dimension reduction methods/unsupervised analysis, alpha/beta metrics, and/or methods for adjusting for measurement bias.
+
+      If multiple statistical methods are possible, discuss why the methods used were selected.
+
+      If a multiple hypothesis testing correction method was used, describe the type of correction used.
+
+      State which taxonomic levels are analyzed.
+  - id: storms:0041
+    number: '7.4'
+    title: Longitudinal analysis
+    indented: true
+    recommendation: If the study is longitudinal, include a section that explicitly states what analysis methods were used (if any) to account for grouping of measurements by individual or patterns over time.
+    source: STORMS
+  - id: storms:0042
+    number: '7.5'
+    title: Subgroup analysis
+    indented: true
+    recommendation: Describe any methods used to examine subgroups and interactions.
+    source: STROBE
+  - id: storms:0043
+    number: '7.6'
+    title: Missing data
+    indented: true
+    recommendation: Explain how missing data were addressed.
+    source: STROBE
+    guidance: '"Missing data" refers to participant measurements such as covariates, exposures, outcomes, or time points that should have been collected but were not, not to zeros in taxonomic abundance tables or data points not applicable to that observation.'
+  - id: storms:0044
+    number: '7.7'
+    title: Sensitivity analyses
+    indented: true
+    recommendation: Describe any sensitivity analyses.
+    source: STROBE
+  - id: storms:0045
+    number: '7.8'
+    title: Findings
+    indented: true
+    recommendation: State criteria used to select findings for reporting.
+    source: STORMS
+    guidance: For example, false discovery rate with total number of tests, effect size threshold, significance threshold, microbes of interest.
+  - id: storms:0046
+    number: '7.9'
+    title: Software
+    indented: true
+    recommendation: Cite all software (including read mapping software) and databases (including any used for taxonomic reference or annotating amplicons, if applicable) used. Include version numbers.
+    source: Modified STREGA
+    guidance: "Installed packages, add-ons or libraries should be stated and cited in addition to the software used.\n\nAll parameters employed that differ from the default of that software/version should be provided. \n\nThis is in addition to, not a replacement for, publishing of code as outlined in the section Reproducible Research."
+  - id: storms:0047
+    number: '8.0'
+    title: Reproducible research
+    indented: false
+    recommendation: Make a statement about whether and how others can reproduce the reported analysis.
+    source: STORMS
+    guidance: |-
+      Any protected information that has been excluded or provided under controlled access should be listed along with any relevant data access procedures. "On request from authors" is not sufficiently detailed; formal data access procedures and conditions should be defined.
+
+      If data are unavailable, state so clearly.
+
+      Consider using a specialized rubric for reproducible research (such as: https://mbio.asm.org/content/9/3/e00525-18.short).
+
+      Consider preregistering the study protocol (such as on osf.io or https://plos.org/open-science/preregistration/).
+  - id: storms:0048
+    number: '8.1'
+    title: Raw data access
+    indented: true
+    recommendation: State where raw data may be accessed including demultiplexing information.
+    source: STORMS
+    guidance: Robust, long-term databases such as those hosted by NCBI and EBI are preferred. If using a private repository, provide rationale.
+  - id: storms:0049
+    number: '8.2'
+    title: Processed data access
+    indented: true
+    recommendation: State where processed data may be accessed.
+    source: STORMS
+    guidance: |-
+      Unfiltered data should be provided.
+
+      Robust, long-term databases such as those hosted by NCBI and EBI-EMBL are preferred. Repositories like zenodo (https://zenodo.org/) or publisso (https://www.publisso.de/en/working-for-you/doi-service/)
+      can be used to provide a DOI and long-term storage for processed datasets, even those which cannot be published openly.
+  - id: storms:0050
+    number: '8.3'
+    title: Participant data access
+    indented: true
+    recommendation: State where individual participant data such as demographics and other covariates may be accessed, and how they can be matched to the microbiome data.
+    source: STORMS
+    guidance: |-
+      If re-categorized, transformed, or otherwise derived variables were used in the analysis, these variables or code for deriving them should be provided.
+
+      Examples of how participant data can be matched to microbiome data are: using the same set of anonymized identifiers, or using different anonymized identifiers but providing a map.
+
+      Provided data should be sufficient to independently replicate the current analysis.
+  - id: storms:0051
+    number: '8.4'
+    title: Source code access
+    indented: true
+    recommendation: State where code may be accessed.
+    source: STORMS
+    guidance: If a standard or formalized workflow was employed, reference it here.
+  - id: storms:0052
+    number: '8.5'
+    title: Full results
+    indented: true
+    recommendation: Provide full results of all analyses, in computer-readable format, in supplementary materials.
+    source: STORMS
+    guidance: |-
+      For example, any fold-changes, p-values, or FDR values calculated, provided as a spreadsheet.
+
+      Use a machine-readable, plain-text format such as csv or tsv.
+- title: Results
+  items:
+  - id: storms:0053
+    number: '9.0'
+    title: Descriptive data
+    indented: false
+    recommendation: Give characteristics of study participants (e.g. dietary, demographic, clinical, social) and information on exposures and potential confounders.
+    source: STROBE
+    guidance: |-
+      Typically reported in a table included in the paper or as a supplementary table. Indicate number of participants with missing data for each variable of interest.
+
+      This includes environmental and lifestyle factors that may affect the relationship between the microbiome and the condition of interest. Participant diet and medication use should be summarized, if known.
+
+      At minimum, age and sex of all participants should be summarized.
+  - id: storms:0054
+    number: '10.0'
+    title: Microbiome data
+    indented: false
+    recommendation: Report descriptive findings for microbiome analyses with all applicable outcomes and covariates.
+    source: STORMS
+    guidance: This includes measures of diversity as well as relative abundances. These descriptive findings should be reported both for the sample overall and for individual groups.
+  - id: storms:0055
+    number: '10.1'
+    title: Taxonomy
+    indented: true
+    recommendation: Identify taxonomy using standardized taxon classifications that are sufficient to uniquely identify taxa.
+    source: STORMS
+    guidance: |-
+      If not using full taxonomic hierarchy, make sure it is clear whether names stated are species, genera, family, etc.
+
+      Italicize genus/species pairs. Consult journal guidelines or standardized references on taxonomic nomenclature. For instance, https://wwwnc.cdc.gov/eid/page/scientific-nomenclature
+  - id: storms:0056
+    number: '10.2'
+    title: Differential abundance
+    indented: true
+    recommendation: Report results of differential abundance analysis by the variable of interest and (if applicable) by time, clearly indicating the direction of change and total number of taxa tested.
+    source: STORMS
+    guidance: |-
+      If there are more than two groups, include omnibus (multigroup) test results if applicable to the research question.
+
+      If applicable, reported effect sizes should include a measure of uncertainty such as the confidence interval.
+  - id: storms:0057
+    number: '10.3'
+    title: Other data types
+    indented: true
+    recommendation: Report other data analyzed--e.g. metabolic function, functional potential, MAG assembly, and RNAseq.
+    source: STORMS
+  - id: storms:0058
+    number: '10.4'
+    title: Other statistical analysis
+    indented: true
+    recommendation: Report any statistical data analysis not covered above.
+    source: STORMS
+    guidance: |-
+      This could include subgroup analysis, sensitivity analyses, and cluster analysis.
+
+      Visualizations should be easily interpretable and colorblind-friendly. The caption and/or main text should provide a detailed description of visualizations for visually-impaired readers.
+- title: Discussion
+  items:
+  - id: storms:0059
+    number: '11.0'
+    title: Key results
+    indented: false
+    recommendation: Summarise key results with reference to study objectives
+    source: STROBE
+  - id: storms:0060
+    number: '12.0'
+    title: Interpretation
+    indented: false
+    recommendation: Give a cautious overall interpretation of results considering objectives, limitations, multiplicity of analyses, results from similar studies, and other relevant evidence.
+    source: STROBE
+    guidance: |-
+      Define or clarify any subjective terms such as "dominant," "dysbiosis," and similar words used in interpretation of results.
+
+      When interpreting the findings, consider how the interpretation of the findings may be summarized or quoted for the general public such as in press releases or news articles.
+
+      If causal language is used in the interpretation (such as "alters," "affects," "results in," "causes," or "impacts"), assumptions made for causal inference should be explicitly stated as part of 6.0 and 13.0.
+
+      Distinguish between function potential (ie inferred from metagenomics) and observed activity (ie metatranscriptomic, metabolomic, proteomic) if discussing microbial function.
+  - id: storms:0061
+    number: '13.0'
+    title: Limitations
+    indented: false
+    recommendation: Discuss limitations of the study, taking into account sources of potential bias or imprecision.
+    source: STROBE
+    guidance: Also consider limitations resulting from the methods (especially novel methods), the study design, and the sample size.
+  - id: storms:0062
+    number: '13.1'
+    title: Bias
+    indented: true
+    recommendation: Discuss any potential for bias to influence study findings.
+    source: STORMS
+    guidance: May include sampling method, representativeness of study participants, or potential confounding.
+  - id: storms:0063
+    number: '13.2'
+    title: Generalizability
+    indented: true
+    recommendation: Discuss the generalisability (external validity) of the study results
+    source: STROBE
+    guidance: To what populations or other settings do you expect the conclusions to generalize?
+  - id: storms:0064
+    number: '14.0'
+    title: Ongoing/future work
+    indented: false
+    recommendation: Describe potential future research or ongoing research based on the study's findings.
+    source: STORMS
+- title: Other information
+  items:
+  - id: storms:0065
+    number: '15.0'
+    title: Funding
+    indented: false
+    recommendation: Give the source of funding and the role of the funders for the present study and, if applicable, for the original study on which the present article is based
+    source: STROBE
+  - id: storms:0066
+    number: '15.1'
+    title: Acknowledgements
+    indented: true
+    recommendation: Include acknowledgements of those who contributed to the research but did not meet critera for authorship.
+    source: STORMS
+    guidance: For general guidelines on authorship, see http://www.icmje.org and https://www.elsevier.com/authors/journal-authors/policies-and-ethics/credit-author-statement
+  - id: storms:0067
+    number: '15.2'
+    title: Conflicts of Interest
+    indented: true
+    recommendation: Include a conflicts of interest statement.
+    source: STORMS
+  - id: storms:0068
+    number: '16.0'
+    title: Supplements
+    indented: false
+    recommendation: Indicate where supplements may be accessed and what materials they contain.
+    source: STORMS
+  - id: storms:0069
+    number: '17.0'
+    title: Supplementary data
+    indented: false
+    recommendation: Provide supplementary data files of results with for all taxa and all outcome variables analyzed. Indicate the taxonomic level of all taxa.
+    source: STORMS
+    guidance: |-
+      Depending on the analysis performed, examples of the supplemental results included could be mean relative abundance, differential abundance, raw p-value, multiple hypothesis testing-adjusted p-values, and standard error.
+
+      All discussed taxa should include the taxonomic level (e.g. class, order, genus).
