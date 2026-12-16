@@ -16,7 +16,8 @@ The current published version is **v1.03**. This repository is at an early stage
 |---|---|
 | [`storms.yaml`](storms.yaml) | The checklist as YAML: STORMS 1.03 exactly as published, with a permanent id per item. This is the source for future versions. |
 | [`versions/1.03/`](versions/1.03/) | The v1.03 checklist (Excel, Word) and analytical sample size flowcharts, exactly as published on Zenodo. See [`PROVENANCE.md`](versions/1.03/PROVENANCE.md) for DOIs, checksums and license. |
-| [`tests/`](tests/) | Tests, including a text copy of the published Checklist sheet that `storms.yaml` must match cell for cell. |
+| [`render.py`](render.py) | Writes the Excel and Word files from the YAML. |
+| [`tests/`](tests/) | Tests, including a text copy of the published Checklist sheet that `storms.yaml` and the generated Excel file must match cell for cell, and a comparison of the generated Word table with the published one. |
 | [`convert.py`](convert.py), [`checklist.py`](checklist.py) | The one-off conversion from the 1.03 workbook, and a loader that lays the YAML out as the published table. |
 
 ## The YAML file
@@ -35,7 +36,17 @@ The current published version is **v1.03**. This repository is at an early stage
 
 The file holds the checklist only. The Yes/No/NA and comments columns of the spreadsheet are an author's answers and are added when the checklist is rendered.
 
-To run the tests: `uv run pytest`.
+## Excel and Word files
+
+`uv run python render.py storms.yaml` writes `STORMS_Excel_<version>.xlsx` and `STORMS_Word_<version>.docx` in the layout of the published files: the seven columns, a row per section, blank response columns, and a Yes/No/NA drop-down in the Excel file. Item numbers are stored as text, so 4.10 stays 4.10. The text is plain: bold and links inside guidance cells are not kept. The Excel file has no Consortium Members sheet.
+
+The files are not committed. When a version tag such as `v1.03` is pushed, [CI](.github/workflows/ci.yml) runs the tests, renders both files and attaches them to the GitHub release; a tag with a suffix such as `v1.03-rc1` makes a pre-release.
+
+## Tests
+
+`uv run pytest`. The Word comparison needs [pandoc](https://pandoc.org).
+
+The generated Word table equals the published one in every cell but one: item 4.16 says "non-polar" in the published Word file and "non polar" in the published Excel file, which `storms.yaml` follows ([#7](https://github.com/waldronlab/stormsmicrobiome/issues/7)).
 
 ## Roadmap
 

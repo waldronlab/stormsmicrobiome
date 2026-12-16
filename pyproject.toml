@@ -5,7 +5,11 @@ description = "The STORMS checklist as machine-readable YAML"
 requires-python = ">=3.10"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "LICENSE-CC-BY-4.0"]
-dependencies = ["pyyaml>=6", "openpyxl>=3.1"]
+dependencies = [
+    "pyyaml>=6",
+    "openpyxl>=3.1",
+    "python-docx>=1.2.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]
