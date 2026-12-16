@@ -1,12 +1,17 @@
 """Render a checklist YAML file as the Excel and Word files people download.
 
-    python render.py storms.yaml [--outdir DIR]
+    python render.py storms.yaml [--outdir DIR] [--excel-only]
 
 writes <standard>_Excel_<version>.xlsx and <standard>_Word_<version>.docx,
 e.g. STORMS_Excel_1.03.xlsx and STORMS_Word_1.03.docx. The layout follows the
 published STORMS 1.03 files: the same seven columns, a row per section heading,
 and blank response columns with a Yes/No/NA drop-down in the Excel file.
 Text only; the published files' bold and hyperlinks inside guidance are not kept.
+
+STREAMS is distributed as Excel only: `render.py streams.yaml --excel-only`
+writes STREAMS_Excel_1.0.xlsx in the same layout, with the column labels from
+streams.yaml. Unlike the published STREAMS sheet it has a "Version:" row above
+the labels and the drop-down.
 """
 
 import argparse
@@ -210,12 +215,15 @@ def write_word(doc, path):
     d.save(path)
 
 
-def render(yaml_path, outdir):
+def render(yaml_path, outdir, word=True):
+    """Write the files and return their paths: Excel, then Word unless word is False."""
     doc = checklist.load(yaml_path)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     xlsx, docx_name = file_names(doc)
     write_excel(doc, outdir / xlsx)
+    if not word:
+        return (outdir / xlsx,)
     write_word(doc, outdir / docx_name)
     return outdir / xlsx, outdir / docx_name
 
@@ -224,8 +232,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("yaml", help="checklist YAML file, e.g. storms.yaml")
     parser.add_argument("--outdir", default=".", help="where to write the files (default: .)")
+    parser.add_argument("--excel-only", action="store_true", help="do not write the Word file")
     args = parser.parse_args()
-    for path in render(args.yaml, args.outdir):
+    for path in render(args.yaml, args.outdir, word=not args.excel_only):
         print(path)
 
 
